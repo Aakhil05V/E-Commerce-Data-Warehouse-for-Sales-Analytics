@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="E-Commerce Sales Analytics Dashboard — Real-time KPIs, revenue trends, category insights, and customer analytics powered by a star-schema data warehouse.">
+    <title>E-Commerce Sales Analytics Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="bg-orb bg-orb-1"></div>
+        <div class="bg-orb bg-orb-2"></div>
+        <div class="bg-orb bg-orb-3"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="header-content">
+            <div class="header-left">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <rect width="32" height="32" rx="8" fill="url(#logo-grad)"/>
+                        <path d="M8 22V10L16 6L24 10V22L16 26L8 22Z" stroke="white" stroke-width="1.5" fill="none"/>
+                        <path d="M8 10L16 14L24 10" stroke="white" stroke-width="1.5"/>
+                        <path d="M16 14V26" stroke="white" stroke-width="1.5"/>
+                        <defs>
+                            <linearGradient id="logo-grad" x1="0" y1="0" x2="32" y2="32">
+                                <stop stop-color="#6366f1"/>
+                                <stop offset="1" stop-color="#8b5cf6"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div>
+                    <h1>Sales Analytics</h1>
+                    <p class="header-subtitle">E-Commerce Data Warehouse Dashboard</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="header-badge">
+                    <span class="pulse-dot"></span>
+                    Live Data
+                </div>
+                <div class="date-range" id="dateRange">Jan 2024 — Dec 2025</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard-main">
+        <!-- KPI Cards -->
+        <section class="kpi-section" id="kpiSection">
+            <div class="kpi-card" id="kpiRevenue">
+                <div class="kpi-icon kpi-icon-revenue">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </div>
+                <div class="kpi-content">
+                    <span class="kpi-label">Total Revenue</span>
+                    <span class="kpi-value" data-target="12847935">$0</span>
+                    <span class="kpi-change positive">↑ 4.8% vs prev year</span>
+                </div>
+            </div>
+            <div class="kpi-card" id="kpiOrders">
+                <div class="kpi-icon kpi-icon-orders">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v3"/></svg>
+                </div>
+                <div class="kpi-content">
+                    <span class="kpi-label">Total Orders</span>
+                    <span class="kpi-value" data-target="12809">0</span>
+                    <span class="kpi-change positive">↑ 3.2% vs prev year</span>
+                </div>
+            </div>
+            <div class="kpi-card" id="kpiAOV">
+                <div class="kpi-icon kpi-icon-aov">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </div>
+                <div class="kpi-content">
+                    <span class="kpi-label">Avg Order Value</span>
+                    <span class="kpi-value" data-target="1003" data-prefix="$">$0</span>
+                    <span class="kpi-change positive">↑ 1.5% vs prev year</span>
+                </div>
+            </div>
+            <div class="kpi-card" id="kpiCustomers">
+                <div class="kpi-icon kpi-icon-customers">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <div class="kpi-content">
+                    <span class="kpi-label">Active Customers</span>
+                    <span class="kpi-value" data-target="498">0</span>
+                    <span class="kpi-change positive">↑ 12.4% vs prev year</span>
+                </div>
+            </div>
+            <div class="kpi-card" id="kpiProfit">
+                <div class="kpi-icon kpi-icon-profit">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                </div>
+                <div class="kpi-content">
+                    <span class="kpi-label">Total Profit</span>
+                    <span class="kpi-value" data-target="3854380" data-prefix="$">$0</span>
+                    <span class="kpi-change positive">↑ 5.1% margin</span>
+                </div>
+            </div>
+            <div class="kpi-card" id="kpiMargin">
+                <div class="kpi-icon kpi-icon-margin">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                </div>
+                <div class="kpi-content">
+                    <span class="kpi-label">Profit Margin</span>
+                    <span class="kpi-value" data-target="30" data-suffix="%">0%</span>
+                    <span class="kpi-change neutral">— Stable</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Grid -->
+        <section class="charts-grid">
+            <!-- Revenue Trend (Full Width) -->
+            <div class="chart-card chart-full" id="chartRevenueTrend">
+                <div class="chart-header">
+                    <div>
+                        <h2 class="chart-title">Revenue Trend</h2>
+                        <p class="chart-subtitle">Monthly revenue and profit over 24 months</p>
+                    </div>
+                    <div class="chart-actions">
+                        <button class="chart-btn active" data-view="revenue">Revenue</button>
+                        <button class="chart-btn" data-view="orders">Orders</button>
+                    </div>
+                </div>
+                <div class="chart-body">
+                    <canvas id="revenueTrendChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Category Breakdown -->
+            <div class="chart-card chart-half" id="chartCategory">
+                <div class="chart-header">
+                    <div>
+                        <h2 class="chart-title">Category Breakdown</h2>
+                        <p class="chart-subtitle">Revenue share by product category</p>
+                    </div>
+                </div>
+                <div class="chart-body chart-body-doughnut">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Top Products -->
+            <div class="chart-card chart-half" id="chartTopProducts">
+                <div class="chart-header">
+                    <div>
+                        <h2 class="chart-title">Top Products</h2>
+                        <p class="chart-subtitle">Top 10 by revenue</p>
+                    </div>
+                </div>
+                <div class="chart-body">
+                    <canvas id="topProductsChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Geographic Revenue -->
+            <div class="chart-card chart-half" id="chartGeographic">
+                <div class="chart-header">
+                    <div>
+                        <h2 class="chart-title">Revenue by Region</h2>
+                        <p class="chart-subtitle">Geographic distribution</p>
+                    </div>
+                </div>
+                <div class="chart-body">
+                    <canvas id="geographicChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Customer Segments -->
+            <div class="chart-card chart-half" id="chartSegments">
+                <div class="chart-header">
+                    <div>
+                        <h2 class="chart-title">Customer Segments</h2>
+                        <p class="chart-subtitle">Performance by segment</p>
+                    </div>
+                </div>
+                <div class="chart-body chart-body-doughnut">
+                    <canvas id="segmentsChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Payment Distribution -->
+            <div class="chart-card chart-half" id="chartPayment">
+                <div class="chart-header">
+                    <div>
+                        <h2 class="chart-title">Payment Methods</h2>
+                        <p class="chart-subtitle">Order distribution by payment type</p>
+                    </div>
+                </div>
+                <div class="chart-body">
+                    <canvas id="paymentChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Day of Week -->
+            <div class="chart-card chart-half" id="chartDayOfWeek">
+                <div class="chart-header">
+                    <div>
+                        <h2 class="chart-title">Orders by Day</h2>
+                        <p class="chart-subtitle">Weekly order distribution</p>
+                    </div>
+                </div>
+                <div class="chart-body">
+                    <canvas id="dayOfWeekChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Quarterly Growth (Full Width) -->
+            <div class="chart-card chart-full" id="chartQuarterly">
+                <div class="chart-header">
+                    <div>
+                        <h2 class="chart-title">Quarterly Performance</h2>
+                        <p class="chart-subtitle">Revenue with quarter-over-quarter growth</p>
+                    </div>
+                </div>
+                <div class="chart-body">
+                    <canvas id="quarterlyChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Data Warehouse Architecture Info -->
+        <section class="info-section">
+            <div class="info-card">
+                <h3>⚙️ Data Warehouse Architecture</h3>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Schema</span>
+                        <span class="info-value">Star Schema (Kimball)</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Fact Table Grain</span>
+                        <span class="info-value">Order Line Item</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Dimensions</span>
+                        <span class="info-value">6 (Date, Customer, Product, Promotion, Geography, Payment)</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Total Records</span>
+                        <span class="info-value">33,784 line items</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">SCD Strategy</span>
+                        <span class="info-value">Type 2 (Customer)</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">ETL Pipeline</span>
+                        <span class="info-value">Staging → Transform → Serve</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="dashboard-footer">
+        <p>E-Commerce Data Warehouse for Sales Analytics • Star Schema • PostgreSQL</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
